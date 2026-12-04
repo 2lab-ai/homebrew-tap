@@ -1,7 +1,7 @@
 class SopenPreview < Formula
   desc "Opens a file or folder on another machine as if it were local (preview channel)"
   homepage "https://github.com/2lab-ai/sopen"
-  version "2026.12.04.0453"
+  version "2026.12.04.0604"
   license "MIT"
 
   # `sopen cut` and the media window run ffmpeg/ffprobe at runtime.
@@ -18,29 +18,29 @@ class SopenPreview < Formula
   # The licences of what the binary links statically (sherpa-onnx, ONNX Runtime, …) and of the
   # model, installed with it.
   resource "third-party-notices" do
-    url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0453-e84d1490a760/THIRD-PARTY-NOTICES"
+    url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0604-65e8667a8a0e/THIRD-PARTY-NOTICES"
     sha256 "dbb16d2825c38722e98a9f39ce55613a9fea1fdbc96e7c5009379bdbde868b80"
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0453-e84d1490a760/sopen-macos-aarch64"
-      sha256 "f3f027e82e0c802a7f0e1712f4e61f8a5edb2abe0a57e80f8eb9699bd20fc940"
+      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0604-65e8667a8a0e/sopen-macos-aarch64"
+      sha256 "9bb9b16cf5f16bf143f6103e8d9d3ec2cf3a0c0ecc03ff65eb34ef6cd9e5814a"
     end
     on_intel do
-      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0453-e84d1490a760/sopen-macos-x86_64"
-      sha256 "be30e17064c67081981f12deb1a9a529357d75878c9619253a1869b03930851d"
+      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0604-65e8667a8a0e/sopen-macos-x86_64"
+      sha256 "b1cf1d51bd03ba9d154632851b64ccf994207a3616f385861c2462e7bb709f0c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0453-e84d1490a760/sopen-linux-aarch64"
-      sha256 "4bcb39e6cad3b7b91391f3747c5b0ca02712703cbaf64c89a42e88411ddca409"
+      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0604-65e8667a8a0e/sopen-linux-aarch64"
+      sha256 "3fe8660e5711c7a8f9aebb39a08c9853c523809b34ffd40ad087dbed57d95327"
     end
     on_intel do
-      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0453-e84d1490a760/sopen-linux-x86_64"
-      sha256 "55ffdb3c8f07acea692b37b8e9a99fe73d9d909180294e6bdbcfdd19f6fb933c"
+      url "https://github.com/2lab-ai/sopen/releases/download/preview-2026-12-04-0604-65e8667a8a0e/sopen-linux-x86_64"
+      sha256 "d0356e59ca6c1aba66c9ae754aca1e8d06cecd11f9804f7314a2e8cb797d9a3b"
     end
   end
 
