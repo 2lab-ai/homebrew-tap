@@ -1,8 +1,8 @@
 cask "llmux-islands-preview" do
-  version "2026.12.14.0745"
-  sha256 "be28314bedb1e55bcdd75fcea08666f41eac850ec5b3023b78d4a1637f9984df"
+  version "2026.12.14.1036"
+  sha256 "0a594106ccf9c5fb60c6df83a557f95b84d2467df5c3d57bd3006f3c6cfe393d"
 
-  url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-14-0745-a0a47e3571c2/LlmuxIslands-#{version}.zip"
+  url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-14-1036-398b67ae8c0e/LlmuxIslands-#{version}.zip"
   name "llmux islands (preview)"
   desc "Preview build of the menu-bar app for viewing llmux account usage"
   homepage "https://github.com/2lab-ai/llmux"
