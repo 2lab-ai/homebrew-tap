@@ -1,6 +1,6 @@
 cask "llmux-islands" do
-  version "0.2.27"
-  sha256 "405909859b337240869c8c032e2c8a2dbda748ccf2850c11b5f5507a25f6e37f"
+  version "0.2.28"
+  sha256 "30fc94fc9d57b890b1bb3777466c0c576fc8d4590b10210918dd11442fed3740"
 
   url "https://github.com/2lab-ai/llmux/releases/download/v#{version}/LlmuxIslands-#{version}.zip"
   name "llmux islands"
