@@ -292,30 +292,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # The islands app rides the llmux stable release: the v* release that
-          # ships the CLI binaries also carries LlmuxIslands-<version>.zip.
-          TAG=$(gh release view --repo 2lab-ai/llmux --json tagName -q .tagName 2>/dev/null || true)
-          if [ -z "$TAG" ]; then
-            echo "no stable release yet; skipping llmux-islands cask"
+          TAG=$(gh release view --repo 2lab-ai/llmux --json tagName -q .tagName)
+          CURRENT=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/llmux-islands.rb)
+          if [ "$CURRENT" = "${TAG#v}" ]; then
+            echo "cask already at $CURRENT"
             exit 0
           fi
-          VERSION="${TAG#v}"
-          CURRENT=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/llmux-islands.rb 2>/dev/null || true)
-          if [ "${CURRENT:-}" = "$VERSION" ]; then
-            echo "cask already at $VERSION"
-            exit 0
-          fi
-          ASSET="LlmuxIslands-${VERSION}.zip"
-          if ! gh release download "$TAG" --repo 2lab-ai/llmux --pattern "$ASSET" --output "/tmp/$ASSET" --clobber; then
-            echo "release $TAG has no $ASSET yet; skipping cask bump"
-            exit 0
-          fi
-          SHA=$(sha256sum "/tmp/$ASSET" | cut -d' ' -f1)
-          sed -e "s/@VERSION@/$VERSION/g" \
-              -e "s/@SHA@/$SHA/" \
-              Casks/llmux-islands.rb.tmpl > Casks/llmux-islands.rb
-
-          ruby -c Casks/llmux-islands.rb
+          assets=$(mktemp -d)
+          gh release download "$TAG" --repo 2lab-ai/llmux --dir "$assets" \
+            --pattern 'LlmuxIslands-*.zip' --pattern 'llmux-islands-linux-*.tar.gz' --pattern SHA256SUMS
+          python3 scripts/render-llmux-islands.py --tag "$TAG" --assets "$assets"
 
       - name: Commit bump
         run: |
@@ -344,40 +330,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # The islands app rides the llmux preview prerelease: the preview-*
-          # prerelease that ships the CLI binaries also carries
-          # LlmuxIslands-<version>.zip (built by preview.yml's `islands` job).
-          TAG=$(gh release list --repo 2lab-ai/llmux --limit 100 \
+          TAG=$(gh release list --repo 2lab-ai/llmux --limit 100 --exclude-drafts \
             --json tagName,isPrerelease,createdAt \
             --jq '[.[] | select(.isPrerelease and (.tagName | startswith("preview-")))] | sort_by(.createdAt) | last | .tagName // empty')
-          if [ -z "$TAG" ]; then
-            echo "no preview prerelease yet"
+          [ -n "$TAG" ] || { echo "no preview prerelease yet"; exit 0; }
+          CURRENT=$(sed -n 's|^.*releases/download/\(preview-[^/]*\)/.*$|\1|p' Casks/llmux-islands-preview.rb | head -1)
+          if [ "$CURRENT" = "$TAG" ] || [[ "${CURRENT%-*}" > "${TAG%-*}" ]]; then
+            echo "islands preview cask already at $CURRENT"
             exit 0
           fi
-          CURRENT=$(sed -n 's|^.*releases/download/\(preview-[^/]*\)/.*$|\1|p' Casks/llmux-islands-preview.rb 2>/dev/null | head -1 || true)
-          if [ "${CURRENT:-}" = "$TAG" ]; then
-            echo "islands preview cask already at $TAG"
-            exit 0
-          fi
-          # preview-YYYY-MM-DD-HHMM-<sha> -> version YYYY.MM.DD.HHMM (matches the
-          # LlmuxIslands-<version>.zip the islands job names).
-          if [[ "$TAG" =~ ^preview-([0-9]{4})-([0-9]{2})-([0-9]{2})-([0-9]{4})-[0-9a-f]+$ ]]; then
-            VERSION="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}.${BASH_REMATCH[4]}"
-          else
-            CREATED=$(gh release view "$TAG" --repo 2lab-ai/llmux --json createdAt -q .createdAt)
-            VERSION=$(date -u -d "$CREATED" +%Y.%m.%d.%H%M)
-          fi
-          ASSET="LlmuxIslands-${VERSION}.zip"
-          if ! gh release download "$TAG" --repo 2lab-ai/llmux --pattern "$ASSET" --output "/tmp/$ASSET" --clobber; then
-            echo "release $TAG has no $ASSET yet; skipping islands preview cask bump"
-            exit 0
-          fi
-          SHA=$(sha256sum "/tmp/$ASSET" | cut -d' ' -f1)
-          sed -e "s/@VERSION@/$VERSION/g" \
-              -e "s/@TAG@/$TAG/g" \
-              -e "s/@SHA@/$SHA/" \
-              Casks/llmux-islands-preview.rb.tmpl > Casks/llmux-islands-preview.rb
-          ruby -c Casks/llmux-islands-preview.rb
+          assets=$(mktemp -d)
+          gh release download "$TAG" --repo 2lab-ai/llmux --dir "$assets" \
+            --pattern 'LlmuxIslands-*.zip' --pattern 'llmux-islands-linux-*.tar.gz' --pattern SHA256SUMS
+          python3 scripts/render-llmux-islands.py --tag "$TAG" --assets "$assets"
 
       - name: Commit islands preview bump
         run: |
