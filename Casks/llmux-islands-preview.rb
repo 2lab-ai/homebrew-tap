@@ -1,31 +1,59 @@
 cask "llmux-islands-preview" do
-  version "2026.12.14.1036"
-  sha256 "0a594106ccf9c5fb60c6df83a557f95b84d2467df5c3d57bd3006f3c6cfe393d"
-
-  url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-14-1036-398b67ae8c0e/LlmuxIslands-#{version}.zip"
+  version "2026.12.15.1007"
   name "llmux islands (preview)"
-  desc "Preview build of the menu-bar app for viewing llmux account usage"
+  desc "Preview build of the desktop app for viewing llmux account usage"
   homepage "https://github.com/2lab-ai/llmux"
 
   conflicts_with cask: "llmux-islands"
-  # Installing the app also installs the preview llmux CLI it talks to.
   depends_on formula: "2lab-ai/tap/llmux-preview"
-  depends_on :macos
 
-  app "LlmuxIslands.app"
+  on_macos do
+    sha256 "6f08992b6b63a3409a7b4f7607a81e11ad352845b1529dc7e8527e4efa444cb0"
+    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-15-1007-1407c773951d/LlmuxIslands-#{version}.zip"
 
-  postflight_steps do
-    # Ad-hoc signed (no Developer ID notarization yet): drop the download
-    # quarantine so Gatekeeper allows first launch.
-    run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/LlmuxIslands.app"]
+    app "LlmuxIslands.app"
+
+    postflight_steps do
+      # Ad-hoc signed (no Developer ID notarization yet): drop the download
+      # quarantine so Gatekeeper allows first launch.
+      run "/usr/bin/xattr",
+          args: ["-dr", "com.apple.quarantine", "{{appdir}}/LlmuxIslands.app"]
+    end
+
+    uninstall quit: "ai.2lab.LlmuxIslands"
+
+    zap trash: [
+      "~/Library/Application Support/ai.2lab.LlmuxIslands",
+      "~/Library/Caches/ai.2lab.LlmuxIslands",
+      "~/Library/Preferences/ai.2lab.LlmuxIslands.plist",
+    ]
   end
 
-  uninstall quit: "ai.2lab.LlmuxIslands"
+  on_linux do
+    arch arm: "aarch64", intel: "x86_64"
+    on_arm { sha256 "c857743fbcbce36831bccb4a25f5b52cafaa32eb544097d805b3acb0a26bc81f" }
+    on_intel { sha256 "a121ecabf2ff1aac5325dbe6b5a885991e9f48ccf7e9c96939f63ca80677b776" }
+    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-15-1007-1407c773951d/llmux-islands-linux-#{arch}.tar.gz"
 
-  zap trash: [
-    "~/Library/Application Support/ai.2lab.LlmuxIslands",
-    "~/Library/Caches/ai.2lab.LlmuxIslands",
-    "~/Library/Preferences/ai.2lab.LlmuxIslands.plist",
-  ]
+    binary "llmux-islands-linux"
+    artifact "io.twolab.LlmuxIslands.desktop",
+             target: "#{ENV.fetch("HOMEBREW_XDG_DATA_HOME", "~/.local/share")}/applications/io.twolab.LlmuxIslands.homebrew.desktop"
+
+    preflight_steps do
+      # A rollback reruns these steps on the old link and the edited desktop file.
+      symlink "opt/llmux-preview/bin/llmux", "llmux", source_base: :homebrew_prefix, overwrite: true
+      # A desktop session can lack Homebrew on PATH or have another installation first.
+      inreplace "io.twolab.LlmuxIslands.desktop", /^Name=.*$/, "Name=llmux Islands (Homebrew Preview)"
+      inreplace "io.twolab.LlmuxIslands.desktop", /^Exec=.*$/,
+                'Exec="{{HOMEBREW_PREFIX}}/bin/llmux-islands-linux"'
+      inreplace "io.twolab.LlmuxIslands.desktop", /^Icon=.*$/,
+                "Icon={{staged_path}}/io.twolab.LlmuxIslands.svg"
+    end
+
+    caveats <<~EOS
+      Requires glibc 2.39+, Qt 6.8+, KDE Kirigami 6 and LayerShellQt 6.
+      See https://github.com/2lab-ai/llmux/blob/main/llmux-islands-linux/README.md for runtime packages.
+      Launch llmux-islands-linux or open llmux Islands (Homebrew Preview) in your application menu.
+    EOS
+  end
 end
