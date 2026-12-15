@@ -1,0 +1,72 @@
+name: Test llmux Islands casks
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/bump.yml
+      - .github/workflows/llmux-islands.yml
+      - Casks/llmux-islands*.rb*
+      - scripts/*-llmux-islands.*
+
+permissions:
+  contents: read
+
+jobs:
+  casks:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    outputs:
+      install: ${{ steps.changed.outputs.install }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check for rendered cask changes against the PR base
+        id: changed
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD -- Casks/llmux-islands.rb Casks/llmux-islands-preview.rb)
+          if [[ -n "$changed" ]]; then echo "install=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Check both channels on macOS and Linux with Homebrew
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_FROM_API: "1"
+          HOMEBREW_DEVELOPER: "1"
+        run: brew ruby scripts/test-llmux-islands.rb
+
+  install-macos:
+    needs: casks
+    if: needs.casks.outputs.install == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [stable, preview]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install the PR's app and CLI and compare installed versions
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+          SUFFIX: ${{ matrix.channel == 'preview' && '-preview' || '' }}
+        run: |
+          set -euo pipefail
+          brew tap 2lab-ai/tap "$GITHUB_WORKSPACE"
+          test "$(git -C "$(brew --repo 2lab-ai/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+
+          formula="llmux$SUFFIX"
+          cask="llmux-islands$SUFFIX"
+          appdir="$RUNNER_TEMP/Applications"
+          mkdir -p "$appdir"
+          brew install --appdir="$appdir" "2lab-ai/tap/$formula" "2lab-ai/tap/$cask"
+
+          app="$appdir/LlmuxIslands.app/Contents"
+          test -x "$app/MacOS/LlmuxIslands"
+          test -x "$(brew --prefix)/bin/llmux"
+          test "$(plutil -extract CFBundleIdentifier raw -o - "$app/Info.plist")" = ai.2lab.LlmuxIslands
+          version=$(plutil -extract CFBundleShortVersionString raw -o - "$app/Info.plist")
+          brew list --versions --formula "$formula" | grep -Fx "$formula $version"
+          brew list --versions --cask "$cask" | grep -Fx "$cask $version"

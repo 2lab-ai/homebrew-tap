@@ -46,3 +46,30 @@ from the tagged tree is the simplest way to keep the two in step. Dbotter previe
 workflow itself, with the scheduled job as a backstop that never downgrades the formula.
 `edge-zauth` and `chrome-zauth` are pinned by hand to one source commit. Other
 formulae remain on the scheduled [`bump.yml`](.github/workflows/bump.yml) update.
+
+## llmux Islands
+
+Homebrew selects the macOS app for Apple silicon (ARM64) or the Linux app
+for x86_64 or ARM64 from one cask. Linux requires glibc 2.39+, Qt 6.8+, KDE
+Kirigami 6 and LayerShellQt 6. Install the [runtime packages for your distribution](https://github.com/2lab-ai/llmux/blob/main/llmux-islands-linux/README.md)
+before installing the cask.
+
+Choose one channel. For a first install, name both the CLI and the cask so
+Homebrew can trust each package without trusting the whole tap.
+
+**Stable**
+
+```sh
+brew install 2lab-ai/tap/llmux 2lab-ai/tap/llmux-islands
+```
+
+**Preview**
+
+```sh
+brew install 2lab-ai/tap/llmux-preview 2lab-ai/tap/llmux-islands-preview
+```
+
+If you already use the matching CLI, install just the cask with
+`brew install 2lab-ai/tap/llmux-islands` or `brew install 2lab-ai/tap/llmux-islands-preview`.
+On macOS, open `LlmuxIslands.app`. On Linux, run `llmux-islands-linux` or
+select the Homebrew entry in your application menu.
