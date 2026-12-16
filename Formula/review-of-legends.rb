@@ -1,8 +1,8 @@
 class ReviewOfLegends < Formula
   desc "Self-hosted multi-agent GitHub pull request reviews"
   homepage "https://github.com/2lab-ai/review-of-legends"
-  url "https://github.com/2lab-ai/review-of-legends/releases/download/v1.6.3/review-of-legends-1.6.3.tar.gz"
-  sha256 "67fb6b376f7c1d61fc1c9ecc9af0b6b78220559068379824e9be03a04330ce98"
+  url "https://github.com/2lab-ai/review-of-legends/releases/download/v1.6.5/review-of-legends-1.6.5.tar.gz"
+  sha256 "7e31e97f0aa21f526092b1361ba5d4684ee7a7fd8136890d854970ab1c4525f9"
   license "MIT"
 
   conflicts_with "review-of-legends-preview", because: "both install the rol command"
@@ -40,6 +40,6 @@ class ReviewOfLegends < Formula
 
   test do
     assert_match "Review of Legends", shell_output("#{bin}/rol --help")
-    assert_match "v1.6.3", shell_output("#{bin}/rol version")
+    assert_match "v1.6.5", shell_output("#{bin}/rol version")
   end
 end
