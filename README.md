@@ -7,6 +7,7 @@ open "$(brew --prefix dbotter-preview)/Dbotter Preview.app"
 
 | formula | what it is |
 |---|---|
+| `zrelay` | Desktop companion for an Android phone. Run `brew install 2lab-ai/tap/zrelay`, then `zrelay`. Requires GitHub CLI with private release access. Supports the macOS menu bar, Linux with GTK 3.24 and SVG support (Debian/Ubuntu `librsvg2-common`), and Windows via WSL 2 interoperability. |
 | `dbotter-preview` | Preview channel of [dbotter](https://github.com/2lab-ai/dbotter), a local Rust database client for MySQL and Redis. Installs the exact manifest-pinned macOS app and exposes its embedded CLI as `dbotter`. |
 | `dbotter` | Stable dbotter channel — appears automatically when the first `v*` stable release is cut. |
 | `harn-preview` | Preview channel of [harn](https://github.com/2lab-ai/harn), which lists what an AI coding agent loads for a directory and turns items off reversibly. Tracks the latest `preview-*` prerelease and installs the `harn` executable — appears automatically when the first preview prerelease is cut. |
