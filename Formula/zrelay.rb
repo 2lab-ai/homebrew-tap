@@ -6,7 +6,7 @@ require "uri"
 class Zrelay < Formula
   desc "Connect this computer through a paired zRelay phone"
   homepage "https://github.com/2lab-ai/zrelay"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   # Keep private release authentication in GitHub CLI, outside URLs and argv.
@@ -48,12 +48,12 @@ class Zrelay < Formula
 
   WSL = OS.linux? && (OS.respond_to?(:wsl?) ? OS.wsl? : /microsoft/i.match?(Etc.uname[:release]))
   ASSETS = {
-    "macos-arm64" => [904183073, "af820d53155a80c20df86b6f0b5d79bc79d5aa1ddb9f7b35d8fc413cf538e246"],
-    "macos-amd64" => [904183070, "9774ff7ab9cfaa775f733ba827faa17bc16e04dc236211b47de61893d47be351"],
-    "linux-arm64" => [904183072, "31ac834ccbe3e07af2a7b87a1a4bf947b4947eab400faff12f577a95faf221df"],
-    "linux-amd64" => [904183074, "47697bba0cbd5ad3795f721f30131ecd0ddf97f0fb68c26868042ec27043a192"],
-    "windows-arm64" => [904183104, "3b9c60ce6bfdcdb723eb4d512b678c84b978e7d705e4299bf4fc8097fd6baa1f"],
-    "windows-amd64" => [904183098, "a6fe4e42dacc3c7755c5cfae632be3c6b03e2499877f8967fc0d5cd796cef50d"],
+    "macos-arm64" => [904462107, "12f29ba87026155e9e099a3edf32a008eefea72739c1c9787c97af802875b5cf"],
+    "macos-amd64" => [904462108, "4b8a7e310fd3c068e561390c991bb2069208b7bd76b09c63baf6f53be0795089"],
+    "linux-arm64" => [904462105, "a440adb78112b8ae255ced2ec8985534b27a934426de2e1bf379668b1a3220e0"],
+    "linux-amd64" => [904462104, "34f5d4e5deb69db40bc86413e06f60d435161df85e6e07304a84233131dbe04d"],
+    "windows-arm64" => [904462164, "cbbccb6af4c272bab491a8b444e631854c8b836c061ce10db4943ed8dd5a54b0"],
+    "windows-amd64" => [904462153, "eb23706d5d27d8d3e88ba5f7f6b797c328014c281e8b78bd65118db11677513a"],
   }.freeze
   platform = if OS.mac?
     "macos"
