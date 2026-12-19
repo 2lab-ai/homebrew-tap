@@ -1,7 +1,4 @@
 require "etc"
-require "tempfile"
-require "timeout"
-require "uri"
 
 class Zrelay < Formula
   desc "Connect this computer through a paired zRelay phone"
@@ -9,51 +6,14 @@ class Zrelay < Formula
   version "0.3.1"
   license "MIT"
 
-  # Keep private release authentication in GitHub CLI, outside URLs and argv.
-  class PrivateAsset < AbstractFileDownloadStrategy
-    def fetch(timeout: nil)
-      return if cached_location.file?
-
-      path = URI(url).path
-      unless %r{\A/repos/2lab-ai/zrelay/releases/assets/[0-9]+\z}.match?(path)
-        raise "Unexpected zRelay release asset"
-      end
-
-      env = { "GH_PROMPT_DISABLED" => "1" }
-      token = ENV["HOMEBREW_GITHUB_API_TOKEN"]
-      env["GH_TOKEN"] = token unless token.to_s.empty?
-      cached_location.dirname.mkpath
-      Tempfile.create(["zrelay-", ".incomplete"], cached_location.dirname.to_s) do |file|
-        cli = [HOMEBREW_PREFIX/"bin/gh", Pathname("/usr/bin/gh"), Pathname("/usr/local/bin/gh")].find(&:executable?)
-        pid = Process.spawn(env, cli&.to_s || "gh", "api", "--hostname", "github.com",
-                            "-H", "Accept: application/octet-stream", path,
-                            out: file, err: File::NULL)
-        begin
-          status = Timeout.timeout(timeout || 180) { Process.wait2(pid).last }
-        rescue Timeout::Error
-          Process.kill("KILL", pid)
-          Process.wait(pid)
-          raise "Timed out fetching zRelay"
-        end
-        unless status.success? && file.size.positive?
-          raise "Private zRelay download failed. Sign in with gh auth login or set HOMEBREW_GITHUB_API_TOKEN with repository read access."
-        end
-
-        File.rename(file.path, cached_location)
-      end
-    rescue Errno::ENOENT
-      raise "Install GitHub CLI with brew install gh, then run gh auth login for an account with zRelay access."
-    end
-  end
-
   WSL = OS.linux? && (OS.respond_to?(:wsl?) ? OS.wsl? : /microsoft/i.match?(Etc.uname[:release]))
-  ASSETS = {
-    "macos-arm64" => [904462107, "12f29ba87026155e9e099a3edf32a008eefea72739c1c9787c97af802875b5cf"],
-    "macos-amd64" => [904462108, "4b8a7e310fd3c068e561390c991bb2069208b7bd76b09c63baf6f53be0795089"],
-    "linux-arm64" => [904462105, "a440adb78112b8ae255ced2ec8985534b27a934426de2e1bf379668b1a3220e0"],
-    "linux-amd64" => [904462104, "34f5d4e5deb69db40bc86413e06f60d435161df85e6e07304a84233131dbe04d"],
-    "windows-arm64" => [904462164, "cbbccb6af4c272bab491a8b444e631854c8b836c061ce10db4943ed8dd5a54b0"],
-    "windows-amd64" => [904462153, "eb23706d5d27d8d3e88ba5f7f6b797c328014c281e8b78bd65118db11677513a"],
+  CHECKSUMS = {
+    "macos-arm64" => "12f29ba87026155e9e099a3edf32a008eefea72739c1c9787c97af802875b5cf",
+    "macos-amd64" => "4b8a7e310fd3c068e561390c991bb2069208b7bd76b09c63baf6f53be0795089",
+    "linux-arm64" => "a440adb78112b8ae255ced2ec8985534b27a934426de2e1bf379668b1a3220e0",
+    "linux-amd64" => "34f5d4e5deb69db40bc86413e06f60d435161df85e6e07304a84233131dbe04d",
+    "windows-arm64" => "cbbccb6af4c272bab491a8b444e631854c8b836c061ce10db4943ed8dd5a54b0",
+    "windows-amd64" => "eb23706d5d27d8d3e88ba5f7f6b797c328014c281e8b78bd65118db11677513a",
   }.freeze
   platform = if OS.mac?
     "macos"
@@ -64,10 +24,8 @@ class Zrelay < Formula
   end
   arch = Hardware::CPU.arm? ? "arm64" : "amd64"
   target = "#{platform}-#{arch}"
-  asset, digest = ASSETS.fetch(target)
-  url "https://api.github.com/repos/2lab-ai/zrelay/releases/assets/#{asset}?filename=zRelay-Connect-#{target}.zip",
-      using: PrivateAsset
-  sha256 digest
+  url "https://github.com/2lab-ai/zrelay/releases/download/v0.3.1/zRelay-Connect-#{target}.zip"
+  sha256 CHECKSUMS.fetch(target)
 
   def install
     if OS.mac?
