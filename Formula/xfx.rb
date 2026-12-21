@@ -1,28 +1,28 @@
 class Xfx < Formula
   desc "Rust port of the fx agentic coding CLI"
   homepage "https://github.com/2lab-ai/xfx"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/2lab-ai/xfx/releases/download/v0.2.0/xfx-aarch64-apple-darwin.tar.gz"
-      sha256 "7f21d4b8f56159c7a35e52a66156211284b4111097a7143ccede80721344f41e"
+      url "https://github.com/2lab-ai/xfx/releases/download/v0.3.0/xfx-aarch64-apple-darwin.tar.gz"
+      sha256 "f9a61b2899ed0d98031328b81ac387d45885dc5afe559c525330acdf0fd9820b"
     end
     on_intel do
-      url "https://github.com/2lab-ai/xfx/releases/download/v0.2.0/xfx-x86_64-apple-darwin.tar.gz"
-      sha256 "e89818e4e390ebf04893eeb1108781f087171657dc8336e3150a0dd98305a04b"
+      url "https://github.com/2lab-ai/xfx/releases/download/v0.3.0/xfx-x86_64-apple-darwin.tar.gz"
+      sha256 "cd92db08597578eb3956be443b9661f236d76d742e18f4f650404902f9f5f758"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/2lab-ai/xfx/releases/download/v0.2.0/xfx-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "11d5f75ffdd0fd33528ed610fbe146311ab103748d1136243d406823db175d95"
+      url "https://github.com/2lab-ai/xfx/releases/download/v0.3.0/xfx-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "beb9b710d50035f7aac9cf8b2c8578389d8dc4e15e311194e35c523bbf2a0989"
     end
     on_intel do
-      url "https://github.com/2lab-ai/xfx/releases/download/v0.2.0/xfx-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "ffc771f2adbe9961d5b03a52125812e47b22002a30c1d0f597167ebfc727b4a8"
+      url "https://github.com/2lab-ai/xfx/releases/download/v0.3.0/xfx-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "fec87cdbbc3b73bdb95bbb46e43b67cec8d4f16ed1ed13fa81272fc47f44a0cf"
     end
   end
 
