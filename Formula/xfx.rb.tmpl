@@ -31,7 +31,7 @@ class Xfx < Formula
   def install
     # Each stable archive extracts to xfx-<rust-target>/ alongside its LICENSE,
     # NOTICE and docs; only the executable is installed.
-    bin.install Dir["xfx-*/xfx"].first => "xfx"
+    bin.install Dir["**/xfx"].first => "xfx"
   end
 
   test do
