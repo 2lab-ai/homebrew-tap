@@ -1,28 +1,28 @@
 class LlmuxPreview < Formula
   desc "Multi-account multi-provider LLM proxy for Claude Code with quota-maximizing scheduling"
   homepage "https://github.com/2lab-ai/llmux"
-  version "2026.12.18.0848"
+  version "2026.12.22.0740"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-18-0848-8270e0e65610/llmux-macos-aarch64"
-      sha256 "d6e699c3a64f05ccfaaa285f90dab36a03fc03f05b44d70059f1ccef8c1446c3"
+      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-22-0740-68f27287b3f6/llmux-macos-aarch64"
+      sha256 "2f42320df7b259b460239e5ad8daabb1a0e8548d5cb73cc64e4e9646e3799d4c"
     end
     on_intel do
-      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-18-0848-8270e0e65610/llmux-macos-x86_64"
-      sha256 "da2b2217c6c183849e5c1eca1f2d5f8f03efff7afe62efaaf357a3b195721a04"
+      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-22-0740-68f27287b3f6/llmux-macos-x86_64"
+      sha256 "cfdc5bd4a6aaf9ae3ec10be6e802b30cc437d7207f4c5819f2b84d277b61283d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-18-0848-8270e0e65610/llmux-linux-aarch64"
-      sha256 "991aeaba1e1d8748ed8261b5ac7f9a597dc97a52683aaa42687092af2be9955a"
+      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-22-0740-68f27287b3f6/llmux-linux-aarch64"
+      sha256 "2bd367b4f5df4568db6d276b06a468ad5b1ee04966f852b5d253386d9168315d"
     end
     on_intel do
-      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-18-0848-8270e0e65610/llmux-linux-x86_64"
-      sha256 "5d2b3e8d32db0534f7f391f993c9ce5f2d6a08363ce1da74b1d6d691a43a3ce7"
+      url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-22-0740-68f27287b3f6/llmux-linux-x86_64"
+      sha256 "c85a3c14994c8f3d0913285c90c1000710e073705556a0dd668a8a6635d0c5b2"
     end
   end
 
