@@ -1,33 +1,33 @@
 class XfxPreview < Formula
   desc "Rust port of the fx agentic coding CLI (preview channel)"
   homepage "https://github.com/2lab-ai/xfx"
-  version "2026.12.23.102510.51308752371.1"
+  version "2026.12.24.124818.51588245430.1"
   license "Apache-2.0"
 
   # Immutable preview identity, rendered from the exact prerelease:
-  # tag: preview-2026-12-23-102510-51308752371-1-854be2035b6e
-  # source: 854be2035b6e56a9535408eea410b323bd479fd7
-  SOURCE_REVISION = "854be2035b6e".freeze
+  # tag: preview-2026-12-24-124818-51588245430-1-402e101c6808
+  # source: 402e101c6808eb91928e9514a449cdd20e30b080
+  SOURCE_REVISION = "402e101c6808".freeze
 
   on_macos do
     on_arm do
-      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-23-102510-51308752371-1-854be2035b6e/xfx-macos-aarch64"
-      sha256 "402c932da2760e63b7ae6b819c92934a1164956b1edde7ca79c8e88a19b4b537"
+      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-24-124818-51588245430-1-402e101c6808/xfx-macos-aarch64"
+      sha256 "4d850536aec0c6c07454842161d1a0552ea61fc809b4237d009c9558d907d3ce"
     end
     on_intel do
-      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-23-102510-51308752371-1-854be2035b6e/xfx-macos-x86_64"
-      sha256 "73f01273dc744c86b1520f459bfc2d79c77790842a758526a680ecb08d0f254d"
+      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-24-124818-51588245430-1-402e101c6808/xfx-macos-x86_64"
+      sha256 "6c87c2c155a04ddcfcd0078ca50fdb8bd7e2c97f56664ee7bbb177baf201bace"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-23-102510-51308752371-1-854be2035b6e/xfx-linux-aarch64"
-      sha256 "ed7aba9e0ee63e923930ac4d6ba6c5799fec1b6b0722dc425cf6d257bfc387c1"
+      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-24-124818-51588245430-1-402e101c6808/xfx-linux-aarch64"
+      sha256 "78b366052347350d789bf6fb29e783907673105f407ceba54943290a16ea508b"
     end
     on_intel do
-      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-23-102510-51308752371-1-854be2035b6e/xfx-linux-x86_64"
-      sha256 "2f6cad2fc9978e0589650df928e689798770c07653d3bbe1e4dc076d9312283c"
+      url "https://github.com/2lab-ai/xfx/releases/download/preview-2026-12-24-124818-51588245430-1-402e101c6808/xfx-linux-x86_64"
+      sha256 "9ab39d682eb95d965b548f82de1a6cad1aaa2dcf10685992b7c1dbe895048621"
     end
   end
 
