@@ -4,26 +4,26 @@
 class Teum < Formula
   desc "Offline-first journal with voice notes, a year view and encrypted GitHub backups"
   homepage "https://github.com/2lab-ai/Teum"
-  version "1.0.3"
+  version "1.0.4"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/2lab-ai/Teum/releases/download/v1.0.3/Teum-macos-arm64.zip"
-      sha256 "9283029d7c801c4e646b62028e3e07aa5b25adf1ef62f61d638025af91d53c6f"
+      url "https://github.com/2lab-ai/Teum/releases/download/v1.0.4/Teum-macos-arm64.zip"
+      sha256 "2161f43a8d349f8829b79203095502f87ca240cd643db7d04c3abff30cb5e99f"
     end
     on_intel do
-      disable! date: "2026-12-21", because: "Teum 1.0.3 publishes an Apple Silicon macOS build only"
+      disable! date: "2026-12-21", because: "Teum 1.0.4 publishes an Apple Silicon macOS build only"
     end
   end
 
   on_linux do
     on_arm do
-      disable! date: "2026-12-21", because: "Teum 1.0.3 publishes an x86-64 Linux build only"
+      disable! date: "2026-12-21", because: "Teum 1.0.4 publishes an x86-64 Linux build only"
     end
     on_intel do
-      url "https://github.com/2lab-ai/Teum/releases/download/v1.0.3/Teum-linux-x86_64.tar.gz"
-      sha256 "0012f2d3840078c8ef5effd7d874267f11cd1e839f1a4ab6769af73b4c01519f"
+      url "https://github.com/2lab-ai/Teum/releases/download/v1.0.4/Teum-linux-x86_64.tar.gz"
+      sha256 "6c38a837abc5103423c4124ef39146dba0400a264d45d3dfb1f7d05166e84791"
     end
   end
 
