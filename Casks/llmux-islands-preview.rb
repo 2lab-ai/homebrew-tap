@@ -1,5 +1,5 @@
 cask "llmux-islands-preview" do
-  version "2026.12.29.0347"
+  version "2026.12.29.0609"
   name "llmux islands (preview)"
   desc "Preview build of the desktop app for viewing llmux account usage"
   homepage "https://github.com/2lab-ai/llmux"
@@ -8,8 +8,8 @@ cask "llmux-islands-preview" do
   depends_on formula: "2lab-ai/tap/llmux-preview"
 
   on_macos do
-    sha256 "43643e8a0df932684f70b07f8eb8058be0a9d77eea90742a2fa0941de65a1b0e"
-    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-29-0347-5c68780d9665/LlmuxIslands-#{version}.zip"
+    sha256 "ebdc393ef39fa746fd76cb340c2efe45961bd0e8af82e9a2d040f1ea7991925f"
+    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-29-0609-30036b54b8f3/LlmuxIslands-#{version}.zip"
 
     app "LlmuxIslands.app"
 
@@ -31,9 +31,9 @@ cask "llmux-islands-preview" do
 
   on_linux do
     arch arm: "aarch64", intel: "x86_64"
-    on_arm { sha256 "96681b24cff3752c9c42172a0201d2a2758fb2858d967ebc0eb44fa0575bc863" }
-    on_intel { sha256 "a75b6078c7f165c4c649e79d455ff15a440cdc51fe02de70b9b51984f7e541fa" }
-    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-29-0347-5c68780d9665/llmux-islands-linux-#{arch}.tar.gz"
+    on_arm { sha256 "7682da97ed2d9e4a6f510ad504e68404289e0d978212fa115cdbd7d72115ef65" }
+    on_intel { sha256 "767e7029daaf15d1de23f597b342d86e53169e079ea155a645b3e1591cd845ec" }
+    url "https://github.com/2lab-ai/llmux/releases/download/preview-2026-12-29-0609-30036b54b8f3/llmux-islands-linux-#{arch}.tar.gz"
 
     binary "llmux-islands-linux"
     artifact "io.twolab.LlmuxIslands.desktop",
