@@ -1,5 +1,5 @@
 cask "llmux-islands" do
-  version "0.2.28"
+  version "0.2.29"
   name "llmux islands"
   desc "Desktop app for viewing llmux account usage and managing subscriptions"
   homepage "https://github.com/2lab-ai/llmux"
@@ -8,7 +8,7 @@ cask "llmux-islands" do
   depends_on formula: "2lab-ai/tap/llmux"
 
   on_macos do
-    sha256 "30fc94fc9d57b890b1bb3777466c0c576fc8d4590b10210918dd11442fed3740"
+    sha256 "af08683b5b40d33b73e63d16ee76838888e6af2312fa175ee6a0a8e368c75621"
     url "https://github.com/2lab-ai/llmux/releases/download/v#{version}/LlmuxIslands-#{version}.zip"
 
     app "LlmuxIslands.app"
@@ -31,10 +31,9 @@ cask "llmux-islands" do
 
   on_linux do
     arch arm: "aarch64", intel: "x86_64"
-    on_arm { sha256 "ae304b985fe0a38b05707e1d0c6b3722f8d4017db315243f74426f920730ceb0" }
-    on_intel { sha256 "08d3b6c340a402321f6a6c7b00dd2a3308bb60247f5c32b41f79be4b376ab19b" }
-    # Only 0.2.28 shipped the Linux companion after the macOS app and CLI.
-    url "https://github.com/2lab-ai/llmux/releases/download/islands-linux-v#{version}/llmux-islands-linux-#{arch}.tar.gz"
+    on_arm { sha256 "447a494b2b03644ce8ab77326fffb79855e3f4e152b1dd5710c5e86f3d0e51fb" }
+    on_intel { sha256 "1d331bded34794980765ae1716c32d0a4f28b9ddd02ad487da9e5a5f67d08659" }
+    url "https://github.com/2lab-ai/llmux/releases/download/v#{version}/llmux-islands-linux-#{arch}.tar.gz"
 
     binary "llmux-islands-linux"
     artifact "io.twolab.LlmuxIslands.desktop",
