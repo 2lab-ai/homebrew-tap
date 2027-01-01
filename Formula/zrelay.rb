@@ -3,17 +3,17 @@ require "etc"
 class Zrelay < Formula
   desc "Connect this computer through a paired zRelay phone"
   homepage "https://github.com/2lab-ai/zrelay"
-  version "1.4.0"
+  version "1.4.1"
   license "MIT"
 
   WSL = OS.linux? && (OS.respond_to?(:wsl?) ? OS.wsl? : /microsoft/i.match?(Etc.uname[:release]))
   CHECKSUMS = {
-    "macos-arm64" => "d00b83d6543f4157ac2d94939bb58ecf0ed838ccf4188c5a20cd2ed9fdedc405",
-    "macos-amd64" => "e0c45956e63e72ef2ecf7e5d6733a16b4bdf1b8cba4b0475e8487870f5aae65b",
-    "linux-arm64" => "58171583a12677cb916683bec248ffd031f61dda4f6838aac7e3ef8576000938",
-    "linux-amd64" => "24f1a90adef976244400a6806791c5187d7362712519bc78b0d3597855d01c23",
-    "windows-arm64" => "37e5d15d7c9769fdf219094620e7293e14c033d4f1fd15fb8ff6a5aba108ca12",
-    "windows-amd64" => "a79eccb21f9b4e6515c005f629f2ed26aec218235d3fce4c12ce2bb4af120ebc",
+    "macos-arm64" => "bf48bbd045bba3f8b97fc1052dfd0b0e9c14751b66c2d4cdf8377853c023e845",
+    "macos-amd64" => "2e4f6590a4b8d297fc2ab7bf428209a0b7dd28f40c31e556ceb84f66f053230a",
+    "linux-arm64" => "12dd227eee96b29470458a27fa122efa907c04c0e339aae13089d052debc9267",
+    "linux-amd64" => "3891b8b99f1f608a047a50ed3e794c1684099fd8e6ff08d9ce9cab96ed3b5e5a",
+    "windows-arm64" => "6590004324765df8b88a24ea6caae3a6b4d3280d8fa3d59ee7fc9f9aacc766df",
+    "windows-amd64" => "66cc899242036aa9ff904b56ee1f26713dd2e2dd9ab15bc20fcc8725820b0d63",
   }.freeze
   platform = if OS.mac?
     "macos"
@@ -24,7 +24,7 @@ class Zrelay < Formula
   end
   arch = Hardware::CPU.arm? ? "arm64" : "amd64"
   target = "#{platform}-#{arch}"
-  url "https://github.com/2lab-ai/zrelay/releases/download/v1.4.0/zRelay-Connect-#{target}.zip"
+  url "https://github.com/2lab-ai/zrelay/releases/download/v1.4.1/zRelay-Connect-#{target}.zip"
   sha256 CHECKSUMS.fetch(target)
 
   def install
